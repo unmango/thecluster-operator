@@ -127,7 +127,11 @@ func deployPIAFake() {
 	if strings.Contains(corefile, "serverlist.piaservers.net") {
 		steps = nil
 	}
-	for _, args := range append(steps, []string{"rollout", "status", "deployment", "piafake", "--timeout", "2m"}) {
+	// A rerun rebuilds the image under the same tag.
+	steps = append(steps,
+		[]string{"rollout", "restart", "deployment", "piafake"},
+		[]string{"rollout", "status", "deployment", "piafake", "--timeout", "2m"})
+	for _, args := range steps {
 		_, err = utils.Run(exec.Command("kubectl", args...))
 		Expect(err).NotTo(HaveOccurred())
 	}

@@ -1,0 +1,9 @@
+resources:
+- ../../../config/default
+patches:
+- target:
+    kind: Deployment
+  patch: |-
+    - op: add
+      path: /spec/template/spec/containers/0/args/-
+      value: --pia-generator-image=piafake:e2e
