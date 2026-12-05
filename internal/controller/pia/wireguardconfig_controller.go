@@ -174,7 +174,7 @@ func (r *WireguardConfigReconciler) createGenPod(ctx context.Context, c *piav1al
 			Containers: []corev1.Container{
 				{
 					Name:  "generate-config",
-					Image: "unstoppablemango/pia-manual-connections:v0.2.0-pia2023-02-06r0",
+					Image: "unstoppablemango/pia-manual-connections:v0.2.2-pia2026-01-30r0",
 					Env: []corev1.EnvVar{
 						getEnvVar("PIA_USER", c.Spec.Username),
 						getEnvVar("PIA_PASS", c.Spec.Password),

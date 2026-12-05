@@ -145,7 +145,7 @@ var _ = Describe("WireguardConfig Controller", func() {
 			Expect(pod.Spec.Containers).To(ConsistOf(
 				And(
 					HaveField("Name", "generate-config"),
-					HaveField("Image", "unstoppablemango/pia-manual-connections:v0.2.0-pia2023-02-06r0"),
+					HaveField("Image", "unstoppablemango/pia-manual-connections:v0.2.2-pia2026-01-30r0"),
 					HaveField("Env", []corev1.EnvVar{
 						{Name: "PIA_USER", Value: piaUser},
 						{Name: "PIA_PASS", Value: piaPass},
@@ -266,7 +266,7 @@ var _ = Describe("WireguardConfig Controller", func() {
 				Expect(pod.Spec.Containers).To(ConsistOf(
 					And(
 						HaveField("Name", "generate-config"),
-						HaveField("Image", "unstoppablemango/pia-manual-connections:v0.2.0-pia2023-02-06r0"),
+						HaveField("Image", "unstoppablemango/pia-manual-connections:v0.2.2-pia2026-01-30r0"),
 						HaveField("Env", []corev1.EnvVar{
 							{
 								Name: "PIA_USER",
@@ -393,7 +393,7 @@ var _ = Describe("WireguardConfig Controller", func() {
 				Expect(pod.Spec.Containers).To(ConsistOf(
 					And(
 						HaveField("Name", "generate-config"),
-						HaveField("Image", "unstoppablemango/pia-manual-connections:v0.2.0-pia2023-02-06r0"),
+						HaveField("Image", "unstoppablemango/pia-manual-connections:v0.2.2-pia2026-01-30r0"),
 						HaveField("Env", []corev1.EnvVar{
 							{Name: "PIA_USER", Value: piaUser},
 							{
@@ -520,7 +520,7 @@ var _ = Describe("WireguardConfig Controller", func() {
 				Expect(pod.Spec.Containers).To(ConsistOf(
 					And(
 						HaveField("Name", "generate-config"),
-						HaveField("Image", "unstoppablemango/pia-manual-connections:v0.2.0-pia2023-02-06r0"),
+						HaveField("Image", "unstoppablemango/pia-manual-connections:v0.2.2-pia2026-01-30r0"),
 						HaveField("Env", []corev1.EnvVar{
 							{
 								Name: "PIA_USER",
@@ -647,7 +647,7 @@ var _ = Describe("WireguardConfig Controller", func() {
 				Expect(pod.Spec.Containers).To(ConsistOf(
 					And(
 						HaveField("Name", "generate-config"),
-						HaveField("Image", "unstoppablemango/pia-manual-connections:v0.2.0-pia2023-02-06r0"),
+						HaveField("Image", "unstoppablemango/pia-manual-connections:v0.2.2-pia2026-01-30r0"),
 						HaveField("Env", []corev1.EnvVar{
 							{Name: "PIA_USER", Value: piaUser},
 							{

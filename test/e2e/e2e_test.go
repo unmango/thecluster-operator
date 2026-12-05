@@ -121,6 +121,18 @@ var _ = Describe("Manager", Ordered, func() {
 				_, _ = fmt.Fprintf(GinkgoWriter, "Failed to get curl-metrics logs: %s", err)
 			}
 
+			By("Fetching wireguard config generator state and logs")
+			logs := []string{"logs", "-l", "pia.thecluster.io/config", "-c", "generate-config", "--tail=-1", "--prefix"}
+			for _, args := range [][]string{
+				// Not describe, which prints the PIA credentials from the pod's env.
+				{"get", "pods", "-l", "pia.thecluster.io/config", "-o", "jsonpath={.items[*].status.containerStatuses}"},
+				logs,
+				append(logs, "--previous"),
+			} {
+				output, err := utils.Run(exec.Command("kubectl", args...))
+				_, _ = fmt.Fprintf(GinkgoWriter, "kubectl %s:\n%s\n%v\n", strings.Join(args, " "), output, err)
+			}
+
 			By("Fetching controller manager pod description")
 			cmd = exec.Command("kubectl", "describe", "pod", controllerPodName, "-n", namespace)
 			podDescription, err := utils.Run(cmd)
