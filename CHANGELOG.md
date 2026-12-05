@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.5](https://github.com/unmango/thecluster-operator/compare/v0.1.4...v0.1.5) (2026-12-05)
+
+
+### Bug Fixes
+
+* **pia:** run the e2e generator against a fake PIA API ([#181](https://github.com/unmango/thecluster-operator/issues/181)) ([f310fe5](https://github.com/unmango/thecluster-operator/commit/f310fe5ad9740ebabc645e64df77e2f3d32260b1))
+
+
+### Continuous Integration
+
+* drop the jobs Hercules replaced and the thecluster runners ([#182](https://github.com/unmango/thecluster-operator/issues/182)) ([9c96206](https://github.com/unmango/thecluster-operator/commit/9c96206ca84bdf6dbedb9ad98878f9a2ada89cb5))
+* run the kind and buildx jobs on hosted runners ([#178](https://github.com/unmango/thecluster-operator/issues/178)) ([e5e9e35](https://github.com/unmango/thecluster-operator/commit/e5e9e352f9e210c4bd34df0da02b538e9c8b5fea))
+
 ## [0.1.4](https://github.com/unmango/thecluster-operator/compare/v0.1.3...v0.1.4) (2026-11-28)
 
 
