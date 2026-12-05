@@ -139,6 +139,7 @@ var _ = Describe("Manager", Ordered, func() {
 				{"get", "pods", "-l", "pia.thecluster.io/config", "-o", "jsonpath={.items[*].status.containerStatuses}"},
 				logs,
 				append(logs, "--previous"),
+				{"logs", "deployment/piafake"},
 			} {
 				output, err := utils.Run(exec.Command("kubectl", args...))
 				_, _ = fmt.Fprintf(GinkgoWriter, "kubectl %s:\n%s\n%v\n", strings.Join(args, " "), output, err)

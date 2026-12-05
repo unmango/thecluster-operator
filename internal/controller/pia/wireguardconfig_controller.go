@@ -39,10 +39,10 @@ var (
 	WireguardConfigFinalizer      = "wireguardconfig.pia.thecluster.io/finalizer"
 )
 
-// WireguardConfigReconciler reconciles a WireguardConfig object
 // DefaultGeneratorImage runs PIA's manual-connections scripts.
 const DefaultGeneratorImage = "unstoppablemango/pia-manual-connections:v0.2.2-pia2026-01-30r0"
 
+// WireguardConfigReconciler reconciles a WireguardConfig object
 type WireguardConfigReconciler struct {
 	client.Client
 	Scheme *runtime.Scheme

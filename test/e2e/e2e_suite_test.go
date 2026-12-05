@@ -118,12 +118,16 @@ func deployPIAFake() {
 		"Corefile": strings.Replace(corefile, ".:53 {", hosts, 1),
 	}})
 	Expect(err).NotTo(HaveOccurred())
-	for _, args := range [][]string{
+	steps := [][]string{
 		{"patch", "configmap", "coredns", "-n", "kube-system", "--type", "merge", "-p", string(patch)},
 		{"rollout", "restart", "deployment", "coredns", "-n", "kube-system"},
 		{"rollout", "status", "deployment", "coredns", "-n", "kube-system", "--timeout", "2m"},
-		{"rollout", "status", "deployment", "piafake", "--timeout", "2m"},
-	} {
+	}
+	// A rerun on the same kind cluster finds the hosts block already there.
+	if strings.Contains(corefile, "serverlist.piaservers.net") {
+		steps = nil
+	}
+	for _, args := range append(steps, []string{"rollout", "status", "deployment", "piafake", "--timeout", "2m"}) {
 		_, err = utils.Run(exec.Command("kubectl", args...))
 		Expect(err).NotTo(HaveOccurred())
 	}

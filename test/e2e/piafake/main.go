@@ -64,6 +64,9 @@ func main() {
 			http.Error(w, "bad token or key", http.StatusUnauthorized)
 			return
 		}
+		// The generator exits once it writes the config, and the e2e spec has to
+		// see its container ready first, as it does against the real API.
+		time.Sleep(5 * time.Second)
 		key := make([]byte, 32)
 		_, _ = rand.Read(key)
 		writeJSON(w, map[string]any{
@@ -90,10 +93,11 @@ func writeCerts(dir string) error {
 		return err
 	}
 	ca := &x509.Certificate{
-		SerialNumber:          big.NewInt(1),
-		Subject:               pkix.Name{CommonName: "piafake CA"},
-		NotBefore:             time.Now().Add(-time.Hour),
-		NotAfter:              time.Now().Add(24 * time.Hour),
+		SerialNumber: big.NewInt(1),
+		Subject:      pkix.Name{CommonName: "piafake CA"},
+		NotBefore:    time.Now().Add(-time.Hour),
+		// Docker caches the layer that mints these.
+		NotAfter:              time.Now().AddDate(10, 0, 0),
 		IsCA:                  true,
 		KeyUsage:              x509.KeyUsageCertSign,
 		BasicConstraintsValid: true,

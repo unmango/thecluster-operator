@@ -5,7 +5,7 @@ WORKDIR /piafake
 COPY main.go .
 RUN CGO_ENABLED=0 go build -o /usr/local/bin/piafake main.go && piafake -certs .
 
-# The real generator, trusting the fake in place of PIA.
+# The scripts pin PIA's CA through /src/ca.rsa.4096.crt.
 FROM ${GENERATOR}
 COPY --from=builder /usr/local/bin/piafake /usr/local/bin/piafake
 COPY --from=builder /piafake /piafake
