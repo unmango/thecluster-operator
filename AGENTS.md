@@ -45,4 +45,5 @@ PRs land as squash merges and `pr-title.yml` enforces a Conventional Commit titl
   Hercules CI builds the flake's checks and packages, including `checks.test` and `checks.lint`, which run `make test` (with the generated-files check) and `make lint` in the Nix sandbox.
 - Jobs that need a container runtime (kind, buildx) run on `ubuntu-latest`; the remaining checks run on the self-hosted `thecluster` runners, whose image ships nix; jobs run inside `nix develop`.
 - Image publishing stays on GitHub-hosted runners because the arm64 build is emulated.
+- The e2e suite never calls the real PIA API, which rate-limits CI's logins: `test/e2e/piafake` answers the generator's calls from an image built on the real generator, and the suite points CoreDNS at it.
 - Action versions are pinned to commit SHAs with a trailing `# vN` comment, updated by Renovate.

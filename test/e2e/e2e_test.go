@@ -64,6 +64,17 @@ var _ = Describe("Manager", Ordered, func() {
 		cmd = exec.Command("make", "deploy", fmt.Sprintf("IMG=%s", projectImage))
 		_, err = utils.Run(cmd)
 		Expect(err).NotTo(HaveOccurred(), "Failed to deploy the controller-manager")
+
+		By("pointing WireguardConfig at the fake PIA API's generator image")
+		cmd = exec.Command("kubectl", "patch", "deployment", "thecluster-operator-controller-manager",
+			"-n", namespace, "--type", "json", "-p", `[{"op": "add", "path": "/spec/template/spec/containers/0/args/-", `+
+				`"value": "--pia-generator-image=`+piafakeImage+`"}]`)
+		_, err = utils.Run(cmd)
+		Expect(err).NotTo(HaveOccurred(), "Failed to patch the controller-manager")
+		cmd = exec.Command("kubectl", "rollout", "status", "deployment", "thecluster-operator-controller-manager",
+			"-n", namespace, "--timeout", "2m")
+		_, err = utils.Run(cmd)
+		Expect(err).NotTo(HaveOccurred(), "Failed to roll out the patched controller-manager")
 	})
 
 	AfterAll(func() {

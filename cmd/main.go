@@ -74,6 +74,7 @@ func main() {
 	var probeAddr string
 	var secureMetrics bool
 	var enableHTTP2 bool
+	var piaGeneratorImage string
 	var tlsOpts []func(*tls.Config)
 	var runners runnerFlags
 	flag.StringVar(&metricsAddr, "metrics-bind-address", "0", "The address the metrics endpoint binds to. "+
@@ -93,6 +94,8 @@ func main() {
 	flag.StringVar(&metricsCertKey, "metrics-cert-key", "tls.key", "The name of the metrics server key file.")
 	flag.BoolVar(&enableHTTP2, "enable-http2", false,
 		"If set, HTTP/2 will be enabled for the metrics and webhook servers")
+	flag.StringVar(&piaGeneratorImage, "pia-generator-image", piacontroller.DefaultGeneratorImage,
+		"The image WireguardConfig runs to generate a config.")
 	runners.bind(flag.CommandLine)
 	opts := zap.Options{
 		Development: true,
@@ -223,8 +226,9 @@ func main() {
 		os.Exit(1)
 	}
 	if err = (&piacontroller.WireguardConfigReconciler{
-		Client: mgr.GetClient(),
-		Scheme: mgr.GetScheme(),
+		Client:         mgr.GetClient(),
+		Scheme:         mgr.GetScheme(),
+		GeneratorImage: piaGeneratorImage,
 	}).SetupWithManager(mgr); err != nil {
 		setupLog.Error(err, "unable to create controller", "controller", "WireguardConfig")
 		os.Exit(1)
