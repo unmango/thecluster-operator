@@ -93,6 +93,28 @@ var _ = Describe("WireguardConfig Controller", func() {
 			}
 		})
 
+		It("should run the configured generator image", func() {
+			controllerReconciler := &WireguardConfigReconciler{
+				Client:         k8sClient,
+				Scheme:         k8sClient.Scheme(),
+				GeneratorImage: "example.com/generator:test",
+			}
+
+			_, err := controllerReconciler.Reconcile(ctx, reconcile.Request{
+				NamespacedName: typeNamespacedName,
+			})
+			Expect(err).NotTo(HaveOccurred())
+
+			podList := &corev1.PodList{}
+			Expect(k8sClient.List(ctx, podList, client.MatchingLabels{
+				"pia.thecluster.io/config": typeNamespacedName.Name,
+			})).To(Succeed())
+			Expect(podList.Items).To(ConsistOf(HaveField("Spec.Containers", ContainElement(And(
+				HaveField("Name", "generate-config"),
+				HaveField("Image", "example.com/generator:test"),
+			)))))
+		})
+
 		It("should create a job to generate the config", func() {
 			By("Reconciling the created resource")
 			controllerReconciler := &WireguardConfigReconciler{
@@ -145,7 +167,7 @@ var _ = Describe("WireguardConfig Controller", func() {
 			Expect(pod.Spec.Containers).To(ConsistOf(
 				And(
 					HaveField("Name", "generate-config"),
-					HaveField("Image", "unstoppablemango/pia-manual-connections:v0.2.0-pia2023-02-06r0"),
+					HaveField("Image", DefaultGeneratorImage),
 					HaveField("Env", []corev1.EnvVar{
 						{Name: "PIA_USER", Value: piaUser},
 						{Name: "PIA_PASS", Value: piaPass},
@@ -266,7 +288,7 @@ var _ = Describe("WireguardConfig Controller", func() {
 				Expect(pod.Spec.Containers).To(ConsistOf(
 					And(
 						HaveField("Name", "generate-config"),
-						HaveField("Image", "unstoppablemango/pia-manual-connections:v0.2.0-pia2023-02-06r0"),
+						HaveField("Image", DefaultGeneratorImage),
 						HaveField("Env", []corev1.EnvVar{
 							{
 								Name: "PIA_USER",
@@ -393,7 +415,7 @@ var _ = Describe("WireguardConfig Controller", func() {
 				Expect(pod.Spec.Containers).To(ConsistOf(
 					And(
 						HaveField("Name", "generate-config"),
-						HaveField("Image", "unstoppablemango/pia-manual-connections:v0.2.0-pia2023-02-06r0"),
+						HaveField("Image", DefaultGeneratorImage),
 						HaveField("Env", []corev1.EnvVar{
 							{Name: "PIA_USER", Value: piaUser},
 							{
@@ -520,7 +542,7 @@ var _ = Describe("WireguardConfig Controller", func() {
 				Expect(pod.Spec.Containers).To(ConsistOf(
 					And(
 						HaveField("Name", "generate-config"),
-						HaveField("Image", "unstoppablemango/pia-manual-connections:v0.2.0-pia2023-02-06r0"),
+						HaveField("Image", DefaultGeneratorImage),
 						HaveField("Env", []corev1.EnvVar{
 							{
 								Name: "PIA_USER",
@@ -647,7 +669,7 @@ var _ = Describe("WireguardConfig Controller", func() {
 				Expect(pod.Spec.Containers).To(ConsistOf(
 					And(
 						HaveField("Name", "generate-config"),
-						HaveField("Image", "unstoppablemango/pia-manual-connections:v0.2.0-pia2023-02-06r0"),
+						HaveField("Image", DefaultGeneratorImage),
 						HaveField("Env", []corev1.EnvVar{
 							{Name: "PIA_USER", Value: piaUser},
 							{

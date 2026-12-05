@@ -61,7 +61,7 @@ var _ = Describe("Manager", Ordered, func() {
 		Expect(err).NotTo(HaveOccurred(), "Failed to install CRDs")
 
 		By("deploying the controller-manager")
-		cmd = exec.Command("make", "deploy", fmt.Sprintf("IMG=%s", projectImage))
+		cmd = exec.Command("make", "deploy", fmt.Sprintf("IMG=%s", projectImage), "KUSTOMIZATION=test/e2e/manager")
 		_, err = utils.Run(cmd)
 		Expect(err).NotTo(HaveOccurred(), "Failed to deploy the controller-manager")
 	})
@@ -119,6 +119,19 @@ var _ = Describe("Manager", Ordered, func() {
 				_, _ = fmt.Fprintf(GinkgoWriter, "Metrics logs:\n %s", metricsOutput)
 			} else {
 				_, _ = fmt.Fprintf(GinkgoWriter, "Failed to get curl-metrics logs: %s", err)
+			}
+
+			By("Fetching wireguard config generator state and logs")
+			logs := []string{"logs", "-l", "pia.thecluster.io/config", "-c", "generate-config", "--tail=-1", "--prefix"}
+			for _, args := range [][]string{
+				// Not describe, which prints the PIA credentials from the pod's env.
+				{"get", "pods", "-l", "pia.thecluster.io/config", "-o", "jsonpath={.items[*].status.containerStatuses}"},
+				logs,
+				append(logs, "--previous"),
+				{"logs", "deployment/piafake"},
+			} {
+				output, err := utils.Run(exec.Command("kubectl", args...))
+				_, _ = fmt.Fprintf(GinkgoWriter, "kubectl %s:\n%s\n%v\n", strings.Join(args, " "), output, err)
 			}
 
 			By("Fetching controller manager pod description")

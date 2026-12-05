@@ -17,6 +17,7 @@ limitations under the License.
 package pia
 
 import (
+	"cmp"
 	"context"
 	"time"
 
@@ -38,10 +39,16 @@ var (
 	WireguardConfigFinalizer      = "wireguardconfig.pia.thecluster.io/finalizer"
 )
 
+// DefaultGeneratorImage runs PIA's manual-connections scripts.
+const DefaultGeneratorImage = "unstoppablemango/pia-manual-connections:v0.2.2-pia2026-01-30r0"
+
 // WireguardConfigReconciler reconciles a WireguardConfig object
 type WireguardConfigReconciler struct {
 	client.Client
 	Scheme *runtime.Scheme
+
+	// GeneratorImage replaces DefaultGeneratorImage when set.
+	GeneratorImage string
 }
 
 // +kubebuilder:rbac:groups=pia.thecluster.io,resources=wireguardconfigs,verbs=get;list;watch;create;update;patch;delete
@@ -174,7 +181,7 @@ func (r *WireguardConfigReconciler) createGenPod(ctx context.Context, c *piav1al
 			Containers: []corev1.Container{
 				{
 					Name:  "generate-config",
-					Image: "unstoppablemango/pia-manual-connections:v0.2.0-pia2023-02-06r0",
+					Image: cmp.Or(r.GeneratorImage, DefaultGeneratorImage),
 					Env: []corev1.EnvVar{
 						getEnvVar("PIA_USER", c.Spec.Username),
 						getEnvVar("PIA_PASS", c.Spec.Password),
