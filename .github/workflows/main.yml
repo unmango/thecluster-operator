@@ -10,9 +10,6 @@ permissions:
 
 jobs:
   operator:
-    # GitHub-hosted, like unmango/containers: the arm64 half of the image is
-    # emulated, which the nested-container runtime on the thecluster runners
-    # does not offer.
     runs-on: ubuntu-latest
     permissions:
       contents: read

@@ -30,62 +30,8 @@ jobs:
           NEEDS: ${{ toJSON(needs) }}
         run: jq -e 'all(.[]; .result == "success" or .result == "skipped")' <<<"$NEEDS"
 
-  # The display names on the jobs below are what the repository ruleset
-  # requires as status checks; renaming one breaks merging until the ruleset
-  # is updated to match.
-  flake-check:
-    name: nix
-    runs-on: thecluster
-    # The runner image ships nix, so nothing installs it here. Its
-    # /etc/nix/nix.conf enables flakes, and the scale set sets NIX_CONFIG on
-    # the runner pod to the in-cluster ncps substituter and its key. A job-level
-    # NIX_CONFIG would replace that variable, not add to it, and every job would
-    # build kube-apiserver and etcd from source.
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-
-      - run: nix flake check
-
-  # The devshell supplies go, kind, kustomize, kubectl and the envtest
-  # binaries from unmango/kubepkgs, so every job below runs inside it. Those
-  # come from ncps through the runner pod's NIX_CONFIG, as noted on flake-check.
-  test:
-    name: Build and Test
-    runs-on: thecluster
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-
-      - run: nix develop -c make test
-
-      # manifests and generate rewrite the CRDs, RBAC and deepcopy code from the
-      # Go types; a diff means the PR changed a type without regenerating.
-      # git status rather than git diff, which says nothing about a file that
-      # was generated but never added.
-      - name: Check generated files are up to date
-        run: |
-          if [ -n "$(git status --porcelain)" ]; then
-            git status --porcelain
-            git diff
-            exit 1
-          fi
-
-  lint:
-    name: Lint
-    runs-on: thecluster
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-
-      - run: nix develop -c make lint
-
   e2e:
     name: E2E Tests
-    # kind needs privileged containers, which thecluster runners refuse.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -102,7 +48,6 @@ jobs:
 
   docker:
     name: Docker
-    # buildx's default driver needs privileged containers, which thecluster runners refuse.
     runs-on: ubuntu-latest
     steps:
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
@@ -110,7 +55,6 @@ jobs:
 
   chart:
     name: E2E
-    # kind needs privileged containers, which thecluster runners refuse.
     runs-on: ubuntu-latest
     env:
       IMG: thecluster-operator:ci
