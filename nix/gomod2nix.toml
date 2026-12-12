@@ -1082,8 +1082,8 @@ schema = 3
     hash = 'sha256-ygho+GU5kE7vPMx+dZYyNfCaeMjNxj66XmrcVf3afFE='
 
   [mod.'golang.org/x/crypto']
-    version = 'v0.55.0'
-    hash = 'sha256-99uV/ESeqhaDEwqbXxDpePuwzO0JoEHGhqZXZVHq/H4='
+    version = 'v0.58.0'
+    hash = 'sha256-33ioL7suoYfgBIEQDAeqy+lwhbCgy885BkcXavowffo='
 
   [mod.'golang.org/x/exp']
     version = 'v0.0.0-20260410095643-746e56fc9e2f'
@@ -1098,36 +1098,36 @@ schema = 3
     hash = 'sha256-euzxa6DC2qmU+LgEwjOM71nc/lRrU9XRC9nESAaDw6Q='
 
   [mod.'golang.org/x/net']
-    version = 'v0.58.0'
-    hash = 'sha256-fDOkQJXURrbq2dBGa91bCUsXknCZlo3ru2JIofSOGRo='
+    version = 'v0.62.0'
+    hash = 'sha256-BX+i/MyhVigz/sDRJNGydfkimaeAHAFtrRN//eXuZFY='
 
   [mod.'golang.org/x/oauth2']
     version = 'v0.36.0'
     hash = 'sha256-evS7WkMrpgonmTcqtWFpC5rSKZN8O+vnAhNUs1MS9kw='
 
   [mod.'golang.org/x/sync']
-    version = 'v0.22.0'
-    hash = 'sha256-VZjl0fAM0p/nI81zh+pdBjzxFupx0UcKYXBBpL2ZS7k='
+    version = 'v0.24.0'
+    hash = 'sha256-gViyLpsZFBKTEUtK6Li3m6plz5J/VCAcpTLymQVRpj4='
 
   [mod.'golang.org/x/sys']
-    version = 'v0.48.0'
-    hash = 'sha256-u+LwI76YIeg1asQKZItD2mnL4Yvx8veLhBuL8wv60Ls='
+    version = 'v0.49.0'
+    hash = 'sha256-/1S3yy3in72ygZT1CKymvOzJZqCMYiGSqZDfvSyB3LI='
 
   [mod.'golang.org/x/term']
-    version = 'v0.45.0'
-    hash = 'sha256-vPBeJkepEZ1D9k4oaV20IuQlVmfAFv15KQgnhl9MNgw='
+    version = 'v0.47.0'
+    hash = 'sha256-XtEeyv5y3g9nWfzB7vevm5KwNR8hW+LVsBNEectqIhA='
 
   [mod.'golang.org/x/text']
-    version = 'v0.41.0'
-    hash = 'sha256-22nHcolG87qSPahT2Ey8S5iGlCLAglE9ObYXO6XZ3ZY='
+    version = 'v0.43.0'
+    hash = 'sha256-gykmMKFe61Tc4tblLPd3IyMKCqL0MSTQpgb6yE5EnDA='
 
   [mod.'golang.org/x/time']
     version = 'v0.15.0'
     hash = 'sha256-5D24A65wn7k93Jj3+918UKjB9ccmGHPBEqjD2XDB92E='
 
   [mod.'golang.org/x/tools']
-    version = 'v0.49.0'
-    hash = 'sha256-3oaXp2PlfuIn6/UTarnYD279YqJKTyaCWT/KD7ABjD4='
+    version = 'v0.51.0'
+    hash = 'sha256-WeEH4D7+d5RHq5oSb4cCxxYOtKooq+JTNlEYz2Y4YrA='
 
   [mod.'gomodules.xyz/jsonpatch/v2']
     version = 'v2.4.0'
@@ -1174,24 +1174,24 @@ schema = 3
     hash = 'sha256-cunOp0OURbxRV4vQrQtzRX5Jbe6eVpuENAefEyubxqo='
 
   [mod.'k8s.io/api']
-    version = 'v0.37.1'
-    hash = 'sha256-T7DJwuBM8gGHWslVG++OZLrz6hNVmgITFZq9eaFeiT4='
+    version = 'v0.37.4'
+    hash = 'sha256-gumyG+GShgs0BpAvzvht/hFrtIIHPrqSV7+Ov+fYBVM='
 
   [mod.'k8s.io/apiextensions-apiserver']
     version = 'v0.37.0'
     hash = 'sha256-iVcWkP7gxkKLfZdwy3Me8WPCnKzJHjXl7VfEdhTRwjk='
 
   [mod.'k8s.io/apimachinery']
-    version = 'v0.37.1'
-    hash = 'sha256-FTwhtzno2HVYqVCLsmTyoGyA7BSR3igJw5mES4hT7rM='
+    version = 'v0.37.4'
+    hash = 'sha256-+ven+009plovM+GwlGmDHIvhMJsIHGb0Tx407+3ZFUk='
 
   [mod.'k8s.io/apiserver']
     version = 'v0.37.0'
     hash = 'sha256-vrBxz42jw9n2toao7QKO8pKXlgFbLA6UjnDTe+XijD4='
 
   [mod.'k8s.io/client-go']
-    version = 'v0.37.1'
-    hash = 'sha256-6gMR34//xpdjMDAz169Kj2xb4leP/MzqT1BM48n6eq4='
+    version = 'v0.37.4'
+    hash = 'sha256-t3Mpcry/TT5aEm2s9zqNOmV4SEjdD9L7qkDwbWbYPvM='
 
   [mod.'k8s.io/code-generator']
     version = 'v0.37.0'
@@ -1214,8 +1214,8 @@ schema = 3
     hash = 'sha256-/ZpSQoKak2V16wkm3voqS4oow2zCP5vJ4znIQQLKsLY='
 
   [mod.'k8s.io/streaming']
-    version = 'v0.37.1'
-    hash = 'sha256-4W7hLvTbWk+BRaWELOO04dRFIFZASmQ8Z412jlJeZcA='
+    version = 'v0.37.4'
+    hash = 'sha256-rtzbgvxhGM9HEXeh8m8Omciy1a+w1pfDoh6xp/ZBg2s='
 
   [mod.'k8s.io/utils']
     version = 'v0.0.0-20261023123148-ca04ba58ecab'
