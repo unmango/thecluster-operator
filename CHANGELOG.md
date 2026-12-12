@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.1.5](https://github.com/unmango/thecluster-operator/compare/v0.1.4...v0.1.5) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update kubernetes go modules to v0.37.4 ([#158](https://github.com/unmango/thecluster-operator/issues/158)) ([223121e](https://github.com/unmango/thecluster-operator/commit/223121e956a413d8e2e92a0908e9f4152e2c8c14))
+* **pia:** run the e2e generator against a fake PIA API ([#181](https://github.com/unmango/thecluster-operator/issues/181)) ([f310fe5](https://github.com/unmango/thecluster-operator/commit/f310fe5ad9740ebabc645e64df77e2f3d32260b1))
+
+
+### Continuous Integration
+
+* bump unmango/ci to 755d205 ([#183](https://github.com/unmango/thecluster-operator/issues/183)) ([99de8ee](https://github.com/unmango/thecluster-operator/commit/99de8ee0f560823de5dfbee0727eb040718ad199))
+* drop the jobs Hercules replaced and the thecluster runners ([#182](https://github.com/unmango/thecluster-operator/issues/182)) ([9c96206](https://github.com/unmango/thecluster-operator/commit/9c96206ca84bdf6dbedb9ad98878f9a2ada89cb5))
+* run the kind and buildx jobs on hosted runners ([#178](https://github.com/unmango/thecluster-operator/issues/178)) ([e5e9e35](https://github.com/unmango/thecluster-operator/commit/e5e9e352f9e210c4bd34df0da02b538e9c8b5fea))
+
 ## [0.1.4](https://github.com/unmango/thecluster-operator/compare/v0.1.3...v0.1.4) (2026-11-28)
 
 
