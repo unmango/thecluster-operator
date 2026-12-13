@@ -26,7 +26,25 @@ let
       version = "0";
       inherit go;
 
-      src = lib.cleanSource ../.;
+      # What make test and make lint read, so docs, chart and workflow
+      # changes reuse the previous result.
+      src = lib.fileset.toSource {
+        root = ../.;
+        fileset = lib.fileset.unions [
+          ../.golangci.yml
+          ../Makefile
+          ../PROJECT
+          ../api
+          ../cmd
+          ../config
+          ../custom.mk
+          ../go.mod
+          ../go.sum
+          ../hack/boilerplate.go.txt
+          ../internal
+          (lib.fileset.fileFilter (f: f.hasExt "go") ../test)
+        ];
+      };
       modules = ./gomod2nix.toml;
 
       nativeBuildInputs = [ gnumake ];
