@@ -1018,8 +1018,8 @@ schema = 3
     hash = 'sha256-nY27YpTCPwkzlSGmfRBwYgLkPAzlbSKsukp1sGYxS7M='
 
   [mod.'go.mongodb.org/mongo-driver']
-    version = 'v1.7.3'
-    hash = 'sha256-9NhB/mvdLH2s94c+PK1YGKDIMgvfKpiHH5zDWqE/qNo='
+    version = 'v1.17.7'
+    hash = 'sha256-g9dMvwe5EJLP/ehU4OeM9ZxIU7ao9oNMgZ43fEIyq18='
 
   [mod.'go.opentelemetry.io/auto/sdk']
     version = 'v1.2.2'
